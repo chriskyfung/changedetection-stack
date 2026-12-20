@@ -19,7 +19,7 @@ services:
     healthcheck:
       test: [
         "CMD-SHELL",
-        "python3 -c \"import sys, urllib.request; sys.exit(1) if '<title>Login - Change Detection</title>' not in urllib.request.urlopen('http://localhost:5000').read().decode('utf-8') else sys.exit(0)\""
+        "python3 -c \"import sys, urllib.request; sys.exit(1) if 'name: Plugin API Extensions' not in urllib.request.urlopen('http://localhost:5000/api/v1/full-spec').read().decode('utf-8') else sys.exit(0)\""
           ]
       interval: 1m
       timeout: 10s
